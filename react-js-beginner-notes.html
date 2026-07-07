@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>React JS — Complete Beginner Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2333;
+    --border: #30363d;
+    --react: #61dafb;
+    --react-dim: #1e4a5c;
+    --green: #3fb950;
+    --yellow: #d29922;
+    --purple: #bc8cff;
+    --orange: #ffa657;
+    --red: #ff7b72;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --code-bg: #0d1117;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0d1117 0%, #0c2136 50%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%; transform: translateX(-50%);
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(97,218,251,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-atom {
+    font-size: 52px;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -1px;
+  }
+  .hero h1 span { color: var(--react); }
+  .hero p {
+    color: var(--muted);
+    margin-top: 10px;
+    font-size: 15px;
+  }
+  .badge-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .badge {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* LAYOUT */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* TOC */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin: 40px 0 48px;
+  }
+  .toc h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--react);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 6px 20px;
+  }
+  .toc a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 0;
+    transition: color 0.15s;
+  }
+  .toc a:hover { color: var(--react); }
+  .toc a::before { content: '→'; color: var(--react-dim); font-size: 11px; }
+
+  /* MODULE */
+  .module { margin-bottom: 56px; }
+  .module-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .module-num {
+    background: var(--react-dim);
+    color: var(--react);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .module-header h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  /* TOPIC CARD */
+  .topic {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s;
+  }
+  .topic:hover { border-color: #444d56; }
+
+  .topic-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--react);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .topic-title .icon { font-size: 16px; }
+
+  .topic p { color: #c9d1d9; font-size: 14px; margin-bottom: 10px; }
+  .topic p:last-child { margin-bottom: 0; }
+
+  /* CODE BLOCK */
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    overflow-x: auto;
+    margin: 12px 0 4px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  code { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; }
+  .kw { color: #ff7b72; }
+  .fn { color: #d2a8ff; }
+  .str { color: #a5d6ff; }
+  .cmt { color: #8b949e; font-style: italic; }
+  .tag { color: #7ee787; }
+  .attr { color: #ffa657; }
+  .num { color: #79c0ff; }
+  .jsx { color: #e6edf3; }
+
+  /* REMEMBER BOX */
+  .remember {
+    background: rgba(97,218,251,0.06);
+    border-left: 3px solid var(--react);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #a8d8e8;
+  }
+  .remember strong { color: var(--react); }
+
+  .tip {
+    background: rgba(63,185,80,0.07);
+    border-left: 3px solid var(--green);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #b6e3be;
+  }
+  .tip strong { color: var(--green); }
+
+  .warn {
+    background: rgba(210,153,34,0.08);
+    border-left: 3px solid var(--yellow);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #e3ccaa;
+  }
+  .warn strong { color: var(--yellow); }
+
+  /* INLINE CODE */
+  ic { background: #21262d; border: 1px solid #30363d; border-radius: 4px; padding: 1px 6px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #ffa657; }
+
+  /* ANALOGY */
+  .analogy {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #c9d1d9;
+  }
+  .analogy .emoji { font-size: 20px; line-height: 1; flex-shrink: 0; margin-top: 2px; }
+
+  /* STEP LIST */
+  .steps { list-style: none; padding: 0; margin: 10px 0 0; }
+  .steps li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 6px 0;
+    font-size: 13.5px;
+    color: #c9d1d9;
+    border-bottom: 1px solid #1c2333;
+  }
+  .steps li:last-child { border-bottom: none; }
+  .step-num {
+    background: var(--react-dim);
+    color: var(--react);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* COMPARISON TABLE */
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+  th {
+    background: var(--surface2);
+    color: var(--react);
+    padding: 8px 14px;
+    text-align: left;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    border: 1px solid var(--border);
+  }
+  td { padding: 8px 14px; border: 1px solid var(--border); color: #c9d1d9; }
+  tr:nth-child(even) td { background: #161b22; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-atom">⚛️</div>
+  <h1>Complete <span>React JS</span> Notes</h1>
+  <p>Every topic explained from scratch — written for absolute beginners</p>
+  <div class="badge-row">
+    <span class="badge">React 19</span>
+    <span class="badge">13+ Hours</span>
+    <span class="badge">70+ Topics</span>
+    <span class="badge">Beginner Friendly</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <h2>📚 Table of Contents</h2>
+    <div class="toc-grid">
+      <a href="#m1">Module 1 — Getting Started</a>
+      <a href="#m2">Module 2 — Core Concepts</a>
+      <a href="#m3">Module 3 — Events & State</a>
+      <a href="#m4">Module 4 — Props & Forms</a>
+      <a href="#m5">Module 5 — Lists & Loops</a>
+      <a href="#m6">Module 6 — Hooks Deep Dive</a>
+      <a href="#m7">Module 7 — Styling</a>
+      <a href="#m8">Module 8 — Advanced Patterns</a>
+      <a href="#m9">Module 9 — React Router</a>
+      <a href="#m10">Module 10 — APIs & Data</a>
+      <a href="#m11">Module 11 — Performance</a>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════ MODULE 1 ═══════════════ -->
+  <div class="module" id="m1">
+    <div class="module-header">
+      <span class="module-num">MODULE 01</span>
+      <h2>Getting Started</h2>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🌐</span> What is React JS?</div>
+      <p>React is a <strong>JavaScript library</strong> made by Facebook (now Meta) for building user interfaces. Instead of writing one giant HTML page, React lets you break your page into small, reusable pieces called <strong>components</strong>.</p>
+      <div class="analogy"><span class="emoji">🧱</span><span>Think of React like LEGO. Each LEGO brick = one component. You build small pieces and combine them into a big app — and you can reuse the same brick in many places.</span></div>
+      <div class="remember"><strong>Why React?</strong> It automatically updates only the parts of the page that changed (thanks to the Virtual DOM), making apps fast and smooth.</div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">⚡</span> React Setup with Vite</div>
+      <p>Vite is a super-fast tool that creates a ready-made React project for you. It's much faster than the old Create React App.</p>
+<pre><span class="cmt"># In your terminal, run these commands one by one:</span>
+<span class="fn">npm</span> create vite@latest my-app <span class="str">-- --template react</span>
+<span class="fn">cd</span> my-app
+<span class="fn">npm</span> install
+<span class="fn">npm</span> run dev</pre>
+      <ul class="steps">
+        <li><span class="step-num">1</span>First command creates a new React project called "my-app"</li>
+        <li><span class="step-num">2</span><ic>cd my-app</ic> moves you inside that folder</li>
+        <li><span class="step-num">3</span><ic>npm install</ic> downloads all needed packages</li>
+        <li><span class="step-num">4</span><ic>npm run dev</ic> starts the app at <ic>localhost:5173</ic></li>
+      </ul>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🖥️</span> macOS Setup</div>
+      <p>On macOS you need <strong>Node.js</strong> installed first. Go to <ic>nodejs.org</ic>, download the LTS version, and install it. After that, the Vite setup commands above work the same way in your Mac Terminal.</p>
+      <div class="tip"><strong>Tip:</strong> Type <ic>node -v</ic> in Terminal. If you see a version number (like <ic>v20.x.x</ic>), Node.js is installed correctly.</div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">👋</span> Hello World — Your First React Code</div>
+      <p>Open <ic>src/App.jsx</ic> and replace everything with this:</p>
+<pre><span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;h1&gt;</span><span class="jsx">Hello World!</span><span class="tag">&lt;/h1&gt;</span>
+  );
+}
+
+<span class="kw">export default</span> App;</pre>
+      <p>Save the file and your browser shows "Hello World!" — that's your first React component!</p>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🌍</span> React Without Installation</div>
+      <p>You can practice React right in the browser — no installation needed! Use <strong>StackBlitz</strong> (stackblitz.com) or <strong>CodeSandbox</strong> (codesandbox.io). Just open the site, choose React, and start coding instantly.</p>
+      <div class="tip"><strong>Perfect for:</strong> Practicing on a school computer, trying things quickly, or sharing code with friends.</div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">📁</span> File & Folder Structure</div>
+      <p>When Vite creates your project, here's what each important file/folder does:</p>
+      <table>
+        <tr><th>File / Folder</th><th>What it does</th></tr>
+        <tr><td><ic>index.html</ic></td><td>The single HTML file — React injects everything here</td></tr>
+        <tr><td><ic>src/main.jsx</ic></td><td>Entry point — tells React to start at <ic>App.jsx</ic></td></tr>
+        <tr><td><ic>src/App.jsx</ic></td><td>Your root component — the parent of everything</td></tr>
+        <tr><td><ic>src/assets/</ic></td><td>Images, icons, static files</td></tr>
+        <tr><td><ic>package.json</ic></td><td>Lists all packages your project uses</td></tr>
+        <tr><td><ic>vite.config.js</ic></td><td>Vite configuration settings</td></tr>
+      </table>
+    </div>
+
+  </div>
+
+
+  <!-- ═══════════════ MODULE 2 ═══════════════ -->
+  <div class="module" id="m2">
+    <div class="module-header">
+      <span class="module-num">MODULE 02</span>
+      <h2>Core Concepts</h2>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🧩</span> What is a Component?</div>
+      <p>A component is just a <strong>JavaScript function that returns HTML-like code</strong>. Every React app is made of components. They can be small (a button) or large (an entire page).</p>
+<pre><span class="cmt">// This is a component — a simple function that returns UI</span>
+<span class="kw">function</span> <span class="fn">Greeting</span>() {
+  <span class="kw">return</span> <span class="tag">&lt;h2&gt;</span><span class="jsx">Welcome to React!</span><span class="tag">&lt;/h2&gt;</span>;
+}
+
+<span class="cmt">// Use it like an HTML tag anywhere:</span>
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div&gt;</span>
+      <span class="tag">&lt;Greeting /&gt;</span>
+      <span class="tag">&lt;Greeting /&gt;</span>  <span class="cmt">// reuse it as many times as you want!</span>
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}</pre>
+      <div class="remember"><strong>Rule:</strong> Component names must start with a Capital Letter. <ic>Greeting</ic> ✅ — <ic>greeting</ic> ❌</div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">📤</span> Importing & Exporting Components</div>
+      <p>When you write a component in one file and want to use it in another, you use <strong>export</strong> and <strong>import</strong>.</p>
+<pre><span class="cmt">// File: Button.jsx</span>
+<span class="kw">function</span> <span class="fn">Button</span>() {
+  <span class="kw">return</span> <span class="tag">&lt;button&gt;</span><span class="jsx">Click Me</span><span class="tag">&lt;/button&gt;</span>;
+}
+<span class="kw">export default</span> Button;  <span class="cmt">// send it out</span>
+
+<span class="cmt">// File: App.jsx</span>
+<span class="kw">import</span> Button <span class="kw">from</span> <span class="str">'./Button'</span>;  <span class="cmt">// bring it in</span>
+
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">return</span> <span class="tag">&lt;Button /&gt;</span>;
+}</pre>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">📝</span> JSX — JavaScript XML</div>
+      <p>JSX is the special syntax that looks like HTML but is actually JavaScript. React converts it to real browser code behind the scenes.</p>
+      <table>
+        <tr><th>HTML</th><th>JSX (React)</th></tr>
+        <tr><td><ic>class="box"</ic></td><td><ic>className="box"</ic></td></tr>
+        <tr><td><ic>for="name"</ic></td><td><ic>htmlFor="name"</ic></td></tr>
+        <tr><td><ic>&lt;br&gt;</ic></td><td><ic>&lt;br /&gt;</ic> (must self-close)</td></tr>
+        <tr><td>Multiple root elements OK</td><td>Only ONE root element allowed</td></tr>
+      </table>
+      <div class="warn"><strong>Common mistake:</strong> Returning two elements side by side. Wrap them in a <ic>&lt;div&gt;</ic> or empty tag <ic>&lt;&gt; &lt;/&gt;</ic>.</div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🔧</span> JSX with Curly Braces <ic>{ }</ic></div>
+      <p>Inside JSX, curly braces <ic>{ }</ic> let you write any <strong>JavaScript expression</strong> — variables, math, function calls, etc.</p>
+<pre><span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">const</span> name = <span class="str">"Aryan"</span>;
+  <span class="kw">const</span> age = <span class="num">20</span>;
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div&gt;</span>
+      <span class="tag">&lt;p&gt;</span><span class="jsx">Hello, </span><span class="tag">{</span>name<span class="tag">}</span><span class="jsx">!</span><span class="tag">&lt;/p&gt;</span>          <span class="cmt">// Hello, Aryan!</span>
+      <span class="tag">&lt;p&gt;</span><span class="jsx">Age: </span><span class="tag">{</span>age + <span class="num">5</span><span class="tag">}</span><span class="tag">&lt;/p&gt;</span>           <span class="cmt">// Age: 25</span>
+      <span class="tag">&lt;p&gt;</span><span class="tag">{</span><span class="num">2</span> * <span class="num">5</span><span class="tag">}</span><span class="tag">&lt;/p&gt;</span>                   <span class="cmt">// 10</span>
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}</pre>
+    </div>
+
+  </div>
+
+
+  <!-- ═══════════════ MODULE 3 ═══════════════ -->
+  <div class="module" id="m3">
+    <div class="module-header">
+      <span class="module-num">MODULE 03</span>
+      <h2>Events & State</h2>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🖱️</span> Click Events & Functions</div>
+      <p>React handles events like button clicks using <ic>onClick</ic>. You pass a function — don't call it with <ic>()</ic> directly!</p>
+<pre><span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">function</span> <span class="fn">handleClick</span>() {
+    <span class="fn">alert</span>(<span class="str">"Button clicked!"</span>);
+  }
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;button</span> <span class="attr">onClick</span>=<span class="tag">{</span>handleClick<span class="tag">}&gt;</span>  <span class="cmt">// ✅ correct — pass the function</span>
+      <span class="jsx">Click Me</span>
+    <span class="tag">&lt;/button&gt;</span>
+  );
+}</pre>
+      <div class="warn"><strong>❌ Wrong:</strong> <ic>onClick={handleClick()}</ic> — this calls it immediately when the page loads, not on click!</div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">💡</span> What is State? <ic>useState</ic></div>
+      <p>State is a <strong>variable that React watches</strong>. When state changes, React automatically re-renders (updates) the UI. You create state with the <ic>useState</ic> hook.</p>
+<pre><span class="kw">import</span> { useState } <span class="kw">from</span> <span class="str">'react'</span>;
+
+<span class="kw">function</span> <span class="fn">Counter</span>() {
+  <span class="cmt">// count = current value, setCount = function to change it</span>
+  <span class="kw">const</span> [count, setCount] = <span class="fn">useState</span>(<span class="num">0</span>);  <span class="cmt">// starts at 0</span>
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div&gt;</span>
+      <span class="tag">&lt;p&gt;</span><span class="jsx">Count: </span><span class="tag">{</span>count<span class="tag">}&lt;/p&gt;</span>
+      <span class="tag">&lt;button</span> <span class="attr">onClick</span>=<span class="tag">{()</span> <span class="kw">=&gt;</span> <span class="fn">setCount</span>(count + <span class="num">1</span>)<span class="tag">}&gt;</span><span class="jsx">+1</span><span class="tag">&lt;/button&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}</pre>
+      <div class="analogy"><span class="emoji">📦</span><span>State is like a box that holds a value. You can see what's inside (read it), and you can replace the contents (update with setter). When you update it, React repaints the screen.</span></div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">👁️</span> Toggle / Hide and Show</div>
+      <p>Use a boolean state to show or hide elements:</p>
+<pre><span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">const</span> [isVisible, setIsVisible] = <span class="fn">useState</span>(<span class="kw">true</span>);
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div&gt;</span>
+      <span class="tag">&lt;button</span> <span class="attr">onClick</span>=<span class="tag">{()</span> <span class="kw">=&gt;</span> <span class="fn">setIsVisible</span>(!isVisible)<span class="tag">}&gt;</span>
+        <span class="jsx">Toggle</span>
+      <span class="tag">&lt;/button&gt;</span>
+      {isVisible &amp;&amp; <span class="tag">&lt;p&gt;</span><span class="jsx">I am visible!</span><span class="tag">&lt;/p&gt;</span>}
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}</pre>
+      <div class="remember"><strong>!</strong> means "not" — so <ic>!isVisible</ic> flips <ic>true</ic> → <ic>false</ic> and <ic>false</ic> → <ic>true</ic>.</div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🔀</span> Conditional Rendering</div>
+      <p>Show different UI based on a condition. Three common patterns:</p>
+<pre><span class="cmt">// Pattern 1: && (show only if true)</span>
+{isLoggedIn &amp;&amp; <span class="tag">&lt;p&gt;</span><span class="jsx">Welcome back!</span><span class="tag">&lt;/p&gt;</span>}
+
+<span class="cmt">// Pattern 2: ternary ? : (if/else)</span>
+{isLoggedIn ? <span class="tag">&lt;p&gt;</span><span class="jsx">Welcome!</span><span class="tag">&lt;/p&gt;</span> : <span class="tag">&lt;p&gt;</span><span class="jsx">Please log in</span><span class="tag">&lt;/p&gt;</span>}
+
+<span class="cmt">// Pattern 3: if/else before return</span>
+<span class="kw">if</span> (isLoading) <span class="kw">return</span> <span class="tag">&lt;p&gt;</span><span class="jsx">Loading...</span><span class="tag">&lt;/p&gt;</span>;
+<span class="kw">return</span> <span class="tag">&lt;p&gt;</span><span class="jsx">Data loaded!</span><span class="tag">&lt;/p&gt;</span>;</pre>
+    </div>
+
+  </div>
+
+
+  <!-- ═══════════════ MODULE 4 ═══════════════ -->
+  <div class="module" id="m4">
+    <div class="module-header">
+      <span class="module-num">MODULE 04</span>
+      <h2>Props & Forms</h2>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">📬</span> What are Props?</div>
+      <p>Props (short for <strong>properties</strong>) are how you pass data from a <strong>parent</strong> component to a <strong>child</strong> component. Like arguments to a function.</p>
+<pre><span class="cmt">// Child component — receives props</span>
+<span class="kw">function</span> <span class="fn">Card</span>({ name, age }) {  <span class="cmt">// destructure directly</span>
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div&gt;</span>
+      <span class="tag">&lt;h3&gt;</span><span class="tag">{</span>name<span class="tag">}&lt;/h3&gt;</span>
+      <span class="tag">&lt;p&gt;</span><span class="jsx">Age: </span><span class="tag">{</span>age<span class="tag">}&lt;/p&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}
+
+<span class="cmt">// Parent component — sends props</span>
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">return</span> <span class="tag">&lt;Card</span> <span class="attr">name</span>=<span class="str">"Aryan"</span> <span class="attr">age</span>=<span class="tag">{</span><span class="num">20</span><span class="tag">}</span> <span class="tag">/&gt;</span>;
+}</pre>
+      <div class="remember"><strong>Props flow one way:</strong> Parent → Child. A child can never directly change a parent's data.</div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🎛️</span> React onChange — Controlled Components</div>
+      <p>In React, form inputs should be "controlled" — meaning their value is stored in state and updated on every keystroke with <ic>onChange</ic>.</p>
+<pre><span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">const</span> [name, setName] = <span class="fn">useState</span>(<span class="str">""</span>);
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div&gt;</span>
+      <span class="tag">&lt;input</span>
+        <span class="attr">type</span>=<span class="str">"text"</span>
+        <span class="attr">value</span>=<span class="tag">{</span>name<span class="tag">}</span>               <span class="cmt">// tied to state</span>
+        <span class="attr">onChange</span>=<span class="tag">{(e)</span> <span class="kw">=&gt;</span> <span class="fn">setName</span>(e.target.value)<span class="tag">}</span>
+      <span class="tag">/&gt;</span>
+      <span class="tag">&lt;p&gt;</span><span class="jsx">You typed: </span><span class="tag">{</span>name<span class="tag">}&lt;/p&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}</pre>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">☑️</span> Handling Checkboxes</div>
+<pre><span class="kw">const</span> [checked, setChecked] = <span class="fn">useState</span>(<span class="kw">false</span>);
+
+<span class="tag">&lt;input</span>
+  <span class="attr">type</span>=<span class="str">"checkbox"</span>
+  <span class="attr">checked</span>=<span class="tag">{</span>checked<span class="tag">}</span>
+  <span class="attr">onChange</span>=<span class="tag">{(e)</span> <span class="kw">=&gt;</span> <span class="fn">setChecked</span>(e.target.checked)<span class="tag">}</span>
+<span class="tag">/&gt;</span></pre>
+      <div class="remember">For checkboxes, use <ic>e.target.checked</ic> (a boolean), not <ic>e.target.value</ic>.</div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🔘</span> Radio Buttons & Dropdowns</div>
+<pre><span class="cmt">// Radio button</span>
+<span class="kw">const</span> [gender, setGender] = <span class="fn">useState</span>(<span class="str">""</span>);
+<span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="str">"radio"</span> <span class="attr">value</span>=<span class="str">"male"</span>
+  <span class="attr">checked</span>=<span class="tag">{</span>gender === <span class="str">"male"</span><span class="tag">}</span>
+  <span class="attr">onChange</span>=<span class="tag">{(e)</span> <span class="kw">=&gt;</span> <span class="fn">setGender</span>(e.target.value)<span class="tag">}</span> <span class="tag">/&gt;</span>
+
+<span class="cmt">// Dropdown / Select</span>
+<span class="kw">const</span> [city, setCity] = <span class="fn">useState</span>(<span class="str">""</span>);
+<span class="tag">&lt;select</span> <span class="attr">value</span>=<span class="tag">{</span>city<span class="tag">}</span> <span class="attr">onChange</span>=<span class="tag">{(e)</span> <span class="kw">=&gt;</span> <span class="fn">setCity</span>(e.target.value)<span class="tag">}&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="str">"jaipur"</span><span class="tag">&gt;</span><span class="jsx">Jaipur</span><span class="tag">&lt;/option&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="str">"delhi"</span><span class="tag">&gt;</span><span class="jsx">Delhi</span><span class="tag">&lt;/option&gt;</span>
+<span class="tag">&lt;/select&gt;</span></pre>
+    </div>
+
+  </div>
+
+
+  <!-- ═══════════════ MODULE 5 ═══════════════ -->
+  <div class="module" id="m5">
+    <div class="module-header">
+      <span class="module-num">MODULE 05</span>
+      <h2>Lists & Loops</h2>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🔄</span> Loop in JSX with <ic>.map()</ic></div>
+      <p>To render a list of items, use the JavaScript <ic>.map()</ic> method inside JSX. Each item needs a unique <strong>key</strong> prop so React can track them.</p>
+<pre><span class="kw">const</span> fruits = [<span class="str">"Apple"</span>, <span class="str">"Banana"</span>, <span class="str">"Mango"</span>];
+
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;ul&gt;</span>
+      {fruits.<span class="fn">map</span>((fruit, index) <span class="kw">=&gt;</span> (
+        <span class="tag">&lt;li</span> <span class="attr">key</span>=<span class="tag">{</span>index<span class="tag">}&gt;</span><span class="tag">{</span>fruit<span class="tag">}&lt;/li&gt;</span>
+      ))}
+    <span class="tag">&lt;/ul&gt;</span>
+  );
+}</pre>
+      <div class="warn"><strong>Always add key!</strong> Without <ic>key</ic>, React can't efficiently update the list and you'll get a warning in the console.</div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">♻️</span> Reuse Components Inside Loops</div>
+      <p>You can render a component for each item in a list — just pass each item as props:</p>
+<pre><span class="kw">const</span> users = [
+  { id: <span class="num">1</span>, name: <span class="str">"Aryan"</span>, city: <span class="str">"Jaipur"</span> },
+  { id: <span class="num">2</span>, name: <span class="str">"Priya"</span>, city: <span class="str">"Delhi"</span> },
+];
+
+<span class="kw">function</span> <span class="fn">UserCard</span>({ name, city }) {
+  <span class="kw">return</span> <span class="tag">&lt;div&gt;</span><span class="tag">{</span>name<span class="tag">}</span><span class="jsx"> — </span><span class="tag">{</span>city<span class="tag">}&lt;/div&gt;</span>;
+}
+
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div&gt;</span>
+      {users.<span class="fn">map</span>(user <span class="kw">=&gt;</span> (
+        <span class="tag">&lt;UserCard</span> <span class="attr">key</span>=<span class="tag">{</span>user.id<span class="tag">}</span> <span class="attr">name</span>=<span class="tag">{</span>user.name<span class="tag">}</span> <span class="attr">city</span>=<span class="tag">{</span>user.city<span class="tag">}</span> <span class="tag">/&gt;</span>
+      ))}
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}</pre>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🪆</span> Nested Loops — Nested Arrays</div>
+      <p>When your data has arrays inside arrays, use <ic>.map()</ic> twice — one inside the other:</p>
+<pre><span class="kw">const</span> classes = [
+  { name: <span class="str">"Math"</span>, students: [<span class="str">"Aryan"</span>, <span class="str">"Priya"</span>] },
+  { name: <span class="str">"Science"</span>, students: [<span class="str">"Raj"</span>, <span class="str">"Sita"</span>] },
+];
+
+classes.<span class="fn">map</span>(cls <span class="kw">=&gt;</span> (
+  <span class="tag">&lt;div</span> <span class="attr">key</span>=<span class="tag">{</span>cls.name<span class="tag">}&gt;</span>
+    <span class="tag">&lt;h3&gt;</span><span class="tag">{</span>cls.name<span class="tag">}&lt;/h3&gt;</span>
+    {cls.students.<span class="fn">map</span>(s <span class="kw">=&gt;</span> <span class="tag">&lt;p</span> <span class="attr">key</span>=<span class="tag">{</span>s<span class="tag">}&gt;{</span>s<span class="tag">}&lt;/p&gt;</span>)}
+  <span class="tag">&lt;/div&gt;</span>
+))</pre>
+    </div>
+
+  </div>
+
+
+  <!-- ═══════════════ MODULE 6 ═══════════════ -->
+  <div class="module" id="m6">
+    <div class="module-header">
+      <span class="module-num">MODULE 06</span>
+      <h2>Hooks Deep Dive</h2>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🪝</span> What are Hooks?</div>
+      <p>Hooks are <strong>special functions that start with "use"</strong> that let you add React features (like state, side effects) inside functional components. You've already seen <ic>useState</ic> — here are the others.</p>
+      <div class="remember"><strong>Two Rules for Hooks:</strong> 1) Only call hooks at the top level (not inside loops or ifs). 2) Only call hooks inside React function components.</div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">⚙️</span> useEffect — Side Effects</div>
+      <p><ic>useEffect</ic> runs code <strong>after</strong> the component renders. Use it for things like: fetching data, setting up timers, updating the page title, etc.</p>
+<pre><span class="kw">import</span> { useState, useEffect } <span class="kw">from</span> <span class="str">'react'</span>;
+
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">const</span> [count, setCount] = <span class="fn">useState</span>(<span class="num">0</span>);
+
+  <span class="fn">useEffect</span>(() <span class="kw">=&gt;</span> {
+    document.title = <span class="str">`Count is </span><span class="tag">${</span>count<span class="tag">}</span><span class="str">`</span>;  <span class="cmt">// runs after every render</span>
+  }, [count]);  <span class="cmt">// only re-run when 'count' changes</span>
+
+  <span class="kw">return</span> <span class="tag">&lt;button</span> <span class="attr">onClick</span>=<span class="tag">{()</span> <span class="kw">=&gt;</span> <span class="fn">setCount</span>(count + <span class="num">1</span>)<span class="tag">}&gt;</span><span class="jsx">+1</span><span class="tag">&lt;/button&gt;</span>;
+}</pre>
+      <table>
+        <tr><th>Dependency Array</th><th>When it runs</th></tr>
+        <tr><td><ic>useEffect(fn)</ic> — no array</td><td>After every single render</td></tr>
+        <tr><td><ic>useEffect(fn, [])</ic> — empty</td><td>Only once when component mounts</td></tr>
+        <tr><td><ic>useEffect(fn, [x])</ic></td><td>When <ic>x</ic> changes</td></tr>
+      </table>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🧹</span> Cleanup in useEffect</div>
+      <p>Return a function from <ic>useEffect</ic> to clean up (like clearing a timer) when the component is removed:</p>
+<pre><span class="fn">useEffect</span>(() <span class="kw">=&gt;</span> {
+  <span class="kw">const</span> timer = <span class="fn">setInterval</span>(() <span class="kw">=&gt;</span> <span class="fn">console</span>.log(<span class="str">"tick"</span>), <span class="num">1000</span>);
+
+  <span class="kw">return</span> () <span class="kw">=&gt;</span> <span class="fn">clearInterval</span>(timer);  <span class="cmt">// cleanup!</span>
+}, []);</pre>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">📌</span> useRef Hook</div>
+      <p><ic>useRef</ic> gives you a way to directly access a DOM element (like an input), or store a value that <strong>doesn't cause a re-render</strong> when it changes.</p>
+<pre><span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">const</span> inputRef = <span class="fn">useRef</span>(<span class="kw">null</span>);
+
+  <span class="kw">function</span> <span class="fn">focusInput</span>() {
+    inputRef.current.<span class="fn">focus</span>();  <span class="cmt">// directly control the DOM element</span>
+  }
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div&gt;</span>
+      <span class="tag">&lt;input</span> <span class="attr">ref</span>=<span class="tag">{</span>inputRef<span class="tag">}</span> <span class="attr">type</span>=<span class="str">"text"</span> <span class="tag">/&gt;</span>
+      <span class="tag">&lt;button</span> <span class="attr">onClick</span>=<span class="tag">{</span>focusInput<span class="tag">}&gt;</span><span class="jsx">Focus</span><span class="tag">&lt;/button&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}</pre>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🔁</span> useReducer Hook</div>
+      <p>When state logic gets complex (multiple related updates), <ic>useReducer</ic> is cleaner than multiple <ic>useState</ic> calls. Think of it like a mini state machine.</p>
+<pre><span class="kw">function</span> <span class="fn">reducer</span>(state, action) {
+  <span class="kw">switch</span> (action.type) {
+    <span class="kw">case</span> <span class="str">'increment'</span>: <span class="kw">return</span> { count: state.count + <span class="num">1</span> };
+    <span class="kw">case</span> <span class="str">'decrement'</span>: <span class="kw">return</span> { count: state.count - <span class="num">1</span> };
+    <span class="kw">default</span>: <span class="kw">return</span> state;
+  }
+}
+
+<span class="kw">const</span> [state, dispatch] = <span class="fn">useReducer</span>(reducer, { count: <span class="num">0</span> });
+<span class="cmt">// To update: dispatch({ type: 'increment' })</span></pre>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🏗️</span> Custom Hooks</div>
+      <p>You can create your own hooks to extract and reuse stateful logic across multiple components. Just make a function that starts with <ic>use</ic>.</p>
+<pre><span class="cmt">// Custom hook: useWindowWidth.js</span>
+<span class="kw">function</span> <span class="fn">useWindowWidth</span>() {
+  <span class="kw">const</span> [width, setWidth] = <span class="fn">useState</span>(window.innerWidth);
+
+  <span class="fn">useEffect</span>(() <span class="kw">=&gt;</span> {
+    <span class="kw">const</span> <span class="fn">handleResize</span> = () <span class="kw">=&gt;</span> <span class="fn">setWidth</span>(window.innerWidth);
+    window.<span class="fn">addEventListener</span>(<span class="str">'resize'</span>, handleResize);
+    <span class="kw">return</span> () <span class="kw">=&gt;</span> window.<span class="fn">removeEventListener</span>(<span class="str">'resize'</span>, handleResize);
+  }, []);
+
+  <span class="kw">return</span> width;
+}
+
+<span class="cmt">// Use it anywhere:</span>
+<span class="kw">const</span> width = <span class="fn">useWindowWidth</span>();</pre>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🌐</span> Context API — Global State</div>
+      <p>Context solves "prop drilling" (passing props through many layers). It creates a global store any component can read from directly.</p>
+<pre><span class="kw">import</span> { createContext, useContext } <span class="kw">from</span> <span class="str">'react'</span>;
+
+<span class="cmt">// 1. Create context</span>
+<span class="kw">const</span> ThemeContext = <span class="fn">createContext</span>(<span class="str">"light"</span>);
+
+<span class="cmt">// 2. Wrap your app with the Provider</span>
+<span class="tag">&lt;ThemeContext.Provider</span> <span class="attr">value</span>=<span class="str">"dark"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;App /&gt;</span>
+<span class="tag">&lt;/ThemeContext.Provider&gt;</span>
+
+<span class="cmt">// 3. Read it in any child component</span>
+<span class="kw">const</span> theme = <span class="fn">useContext</span>(ThemeContext);  <span class="cmt">// "dark"</span></pre>
+      <div class="analogy"><span class="emoji">📻</span><span>Context is like a radio station. The Provider broadcasts a value, and any component that tunes in (with useContext) can receive it — no matter how deep it is.</span></div>
+    </div>
+
+  </div>
+
+
+  <!-- ═══════════════ MODULE 7 ═══════════════ -->
+  <div class="module" id="m7">
+    <div class="module-header">
+      <span class="module-num">MODULE 07</span>
+      <h2>Styling in React</h2>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🎨</span> 5 Ways to Style in React</div>
+      <table>
+        <tr><th>Method</th><th>How to use</th><th>Scope</th></tr>
+        <tr><td>External CSS</td><td>Import a <ic>.css</ic> file</td><td>Global</td></tr>
+        <tr><td>Inline Style</td><td><ic>style={{ color: 'red' }}</ic></td><td>Single element</td></tr>
+        <tr><td>CSS Modules</td><td><ic>import styles from './App.module.css'</ic></td><td>Component only</td></tr>
+        <tr><td>Styled Components</td><td>CSS inside JS using template literals</td><td>Component only</td></tr>
+        <tr><td>Tailwind CSS</td><td>Utility classes directly in JSX</td><td>Flexible</td></tr>
+      </table>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">✍️</span> Inline Styles & Dynamic Styles</div>
+<pre><span class="cmt">// Static inline style — note double curly braces {{ }}</span>
+<span class="tag">&lt;p</span> <span class="attr">style</span>=<span class="tag">{{</span> color: <span class="str">'blue'</span>, fontSize: <span class="str">'18px'</span> <span class="tag">}}&gt;</span><span class="jsx">Hello</span><span class="tag">&lt;/p&gt;</span>
+
+<span class="cmt">// Dynamic inline style based on state</span>
+<span class="kw">const</span> [active, setActive] = <span class="fn">useState</span>(<span class="kw">false</span>);
+<span class="tag">&lt;p</span> <span class="attr">style</span>=<span class="tag">{{</span> color: active ? <span class="str">'green'</span> : <span class="str">'red'</span> <span class="tag">}}&gt;</span><span class="jsx">Status</span><span class="tag">&lt;/p&gt;</span></pre>
+      <div class="remember">CSS property names in React use <strong>camelCase</strong>: <ic>font-size</ic> → <ic>fontSize</ic>, <ic>background-color</ic> → <ic>backgroundColor</ic></div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🧱</span> CSS Modules</div>
+      <p>CSS Modules scope styles to a single component — no naming conflicts across files.</p>
+<pre><span class="cmt">/* App.module.css */</span>
+<span class="fn">.title</span> { color: navy; font-size: 24px; }
+
+<span class="cmt">// App.jsx</span>
+<span class="kw">import</span> styles <span class="kw">from</span> <span class="str">'./App.module.css'</span>;
+<span class="tag">&lt;h1</span> <span class="attr">className</span>=<span class="tag">{</span>styles.title<span class="tag">}&gt;</span><span class="jsx">Hello</span><span class="tag">&lt;/h1&gt;</span></pre>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">💅</span> Styled Components</div>
+<pre><span class="kw">import</span> styled <span class="kw">from</span> <span class="str">'styled-components'</span>;
+
+<span class="kw">const</span> Title = styled.h1<span class="str">`
+  color: navy;
+  font-size: 24px;
+`</span>;
+
+<span class="cmt">// Use like a component:</span>
+<span class="tag">&lt;Title&gt;</span><span class="jsx">Hello World</span><span class="tag">&lt;/Title&gt;</span></pre>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🌬️</span> Tailwind CSS in React</div>
+      <p>Tailwind uses tiny utility classes instead of writing CSS. Install it, then use classes directly:</p>
+<pre><span class="tag">&lt;button</span> <span class="attr">className</span>=<span class="str">"bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-700"</span><span class="tag">&gt;</span>
+  <span class="jsx">Click Me</span>
+<span class="tag">&lt;/button&gt;</span></pre>
+    </div>
+
+  </div>
+
+
+  <!-- ═══════════════ MODULE 8 ═══════════════ -->
+  <div class="module" id="m8">
+    <div class="module-header">
+      <span class="module-num">MODULE 08</span>
+      <h2>Advanced Patterns</h2>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">⬆️</span> Lifting State Up</div>
+      <p>When two sibling components need to share data, <strong>move the state up</strong> to their common parent. The parent holds the state and passes it down as props.</p>
+<pre><span class="kw">function</span> <span class="fn">Parent</span>() {
+  <span class="kw">const</span> [value, setValue] = <span class="fn">useState</span>(<span class="str">""</span>);
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div&gt;</span>
+      <span class="tag">&lt;Input</span> <span class="attr">onChange</span>=<span class="tag">{</span>setValue<span class="tag">}</span> <span class="tag">/&gt;</span>     <span class="cmt">// child updates parent's state</span>
+      <span class="tag">&lt;Display</span> <span class="attr">value</span>=<span class="tag">{</span>value<span class="tag">}</span> <span class="tag">/&gt;</span>     <span class="cmt">// sibling reads it</span>
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}</pre>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">📦</span> Updating Objects in State</div>
+      <p>Never mutate state directly. Use the <strong>spread operator</strong> to create a new object with the updated value:</p>
+<pre><span class="kw">const</span> [user, setUser] = <span class="fn">useState</span>({ name: <span class="str">"Aryan"</span>, age: <span class="num">20</span> });
+
+<span class="cmt">// ❌ Wrong — mutates directly</span>
+user.age = <span class="num">21</span>;
+
+<span class="cmt">// ✅ Correct — creates a new object</span>
+<span class="fn">setUser</span>({ ...user, age: <span class="num">21</span> });</pre>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">📋</span> Updating Arrays in State</div>
+<pre><span class="kw">const</span> [items, setItems] = <span class="fn">useState</span>([<span class="str">"a"</span>, <span class="str">"b"</span>]);
+
+<span class="cmt">// Add an item</span>
+<span class="fn">setItems</span>([...items, <span class="str">"c"</span>]);
+
+<span class="cmt">// Remove an item</span>
+<span class="fn">setItems</span>(items.<span class="fn">filter</span>(item <span class="kw">=&gt;</span> item !== <span class="str">"b"</span>));
+
+<span class="cmt">// Update an item</span>
+<span class="fn">setItems</span>(items.<span class="fn">map</span>(item <span class="kw">=&gt;</span> item === <span class="str">"a"</span> ? <span class="str">"updated"</span> : item));</pre>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🔷</span> React Fragments</div>
+      <p>React requires a single root element. But sometimes you don't want extra <ic>&lt;div&gt;</ic> tags cluttering the DOM. Use a Fragment:</p>
+<pre><span class="cmt">// Option 1: Short syntax</span>
+<span class="kw">return</span> (
+  <span class="tag">&lt;&gt;</span>
+    <span class="tag">&lt;h1&gt;</span><span class="jsx">Title</span><span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;p&gt;</span><span class="jsx">Paragraph</span><span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/&gt;</span>
+);
+
+<span class="cmt">// Option 2: When you need a key (in lists)</span>
+<span class="tag">&lt;React.Fragment</span> <span class="attr">key</span>=<span class="tag">{</span>id<span class="tag">}&gt;</span>...<span class="tag">&lt;/React.Fragment&gt;</span></pre>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🔀</span> Lazy Loading</div>
+      <p>Lazy loading loads components <strong>only when they are needed</strong> — making your app load faster initially.</p>
+<pre><span class="kw">import</span> { lazy, Suspense } <span class="kw">from</span> <span class="str">'react'</span>;
+
+<span class="kw">const</span> HeavyPage = <span class="fn">lazy</span>(() <span class="kw">=&gt;</span> <span class="kw">import</span>(<span class="str">'./HeavyPage'</span>));
+
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;Suspense</span> <span class="attr">fallback</span>=<span class="tag">{&lt;</span><span class="jsx">p</span><span class="tag">&gt;</span><span class="jsx">Loading...</span><span class="tag">&lt;/p&gt;}&gt;</span>
+      <span class="tag">&lt;HeavyPage /&gt;</span>
+    <span class="tag">&lt;/Suspense&gt;</span>
+  );
+}</pre>
+    </div>
+
+  </div>
+
+
+  <!-- ═══════════════ MODULE 9 ═══════════════ -->
+  <div class="module" id="m9">
+    <div class="module-header">
+      <span class="module-num">MODULE 09</span>
+      <h2>React Router</h2>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🗺️</span> What is React Router?</div>
+      <p>React Router lets you build a <strong>multi-page feel</strong> inside a single-page app. Different URLs show different components — without reloading the browser.</p>
+<pre><span class="fn">npm</span> install react-router-dom</pre>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🛣️</span> Basic Router Setup</div>
+<pre><span class="kw">import</span> { BrowserRouter, Routes, Route } <span class="kw">from</span> <span class="str">'react-router-dom'</span>;
+<span class="kw">import</span> Home <span class="kw">from</span> <span class="str">'./Home'</span>;
+<span class="kw">import</span> About <span class="kw">from</span> <span class="str">'./About'</span>;
+
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;BrowserRouter&gt;</span>
+      <span class="tag">&lt;Routes&gt;</span>
+        <span class="tag">&lt;Route</span> <span class="attr">path</span>=<span class="str">"/"</span>       <span class="attr">element</span>=<span class="tag">{&lt;</span><span class="jsx">Home</span><span class="tag"> /&gt;}</span> <span class="tag">/&gt;</span>
+        <span class="tag">&lt;Route</span> <span class="attr">path</span>=<span class="str">"/about"</span>  <span class="attr">element</span>=<span class="tag">{&lt;</span><span class="jsx">About</span><span class="tag"> /&gt;}</span> <span class="tag">/&gt;</span>
+        <span class="tag">&lt;Route</span> <span class="attr">path</span>=<span class="str">"*"</span>       <span class="attr">element</span>=<span class="tag">{&lt;</span><span class="jsx">h1</span><span class="tag">&gt;</span><span class="jsx">404</span><span class="tag">&lt;/</span><span class="jsx">h1</span><span class="tag">&gt;}</span> <span class="tag">/&gt;</span>  <span class="cmt">// catch-all</span>
+      <span class="tag">&lt;/Routes&gt;</span>
+    <span class="tag">&lt;/BrowserRouter&gt;</span>
+  );
+}</pre>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🔗</span> Navigation Links</div>
+<pre><span class="kw">import</span> { Link, NavLink } <span class="kw">from</span> <span class="str">'react-router-dom'</span>;
+
+<span class="cmt">// Link — basic navigation (no page reload!)</span>
+<span class="tag">&lt;Link</span> <span class="attr">to</span>=<span class="str">"/about"</span><span class="tag">&gt;</span><span class="jsx">About</span><span class="tag">&lt;/Link&gt;</span>
+
+<span class="cmt">// NavLink — adds 'active' class when it's the current page</span>
+<span class="tag">&lt;NavLink</span> <span class="attr">to</span>=<span class="str">"/about"</span> <span class="attr">className</span>=<span class="tag">{({isActive})</span> <span class="kw">=&gt;</span> isActive ? <span class="str">"active"</span> : <span class="str">""</span><span class="tag">}&gt;</span>
+  <span class="jsx">About</span>
+<span class="tag">&lt;/NavLink&gt;</span></pre>
+      <div class="warn"><strong>Never use</strong> <ic>&lt;a href="..."&gt;</ic> for internal navigation in React — it reloads the whole page! Always use <ic>&lt;Link&gt;</ic>.</div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🆔</span> Dynamic Routes — URL Parameters</div>
+      <p>Dynamic routes let you show a specific item (like a user profile) based on the URL:</p>
+<pre><span class="cmt">// Route definition with :id parameter</span>
+<span class="tag">&lt;Route</span> <span class="attr">path</span>=<span class="str">"/user/:id"</span> <span class="attr">element</span>=<span class="tag">{&lt;</span><span class="jsx">UserDetail</span><span class="tag"> /&gt;}</span> <span class="tag">/&gt;</span>
+
+<span class="cmt">// Inside UserDetail.jsx — read the parameter</span>
+<span class="kw">import</span> { useParams } <span class="kw">from</span> <span class="str">'react-router-dom'</span>;
+
+<span class="kw">function</span> <span class="fn">UserDetail</span>() {
+  <span class="kw">const</span> { id } = <span class="fn">useParams</span>();
+  <span class="kw">return</span> <span class="tag">&lt;p&gt;</span><span class="jsx">Showing user: </span><span class="tag">{</span>id<span class="tag">}&lt;/p&gt;</span>;
+}</pre>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🪆</span> Nested Routes & Outlet</div>
+      <p>Nested routes let child pages render <strong>inside</strong> a parent layout. Use <ic>&lt;Outlet /&gt;</ic> to mark where the child goes:</p>
+<pre><span class="cmt">// Parent layout component</span>
+<span class="kw">function</span> <span class="fn">Dashboard</span>() {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div&gt;</span>
+      <span class="tag">&lt;h1&gt;</span><span class="jsx">Dashboard</span><span class="tag">&lt;/h1&gt;</span>
+      <span class="tag">&lt;Outlet /&gt;</span>  <span class="cmt">// child routes render here</span>
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}
+
+<span class="cmt">// Route config</span>
+<span class="tag">&lt;Route</span> <span class="attr">path</span>=<span class="str">"/dashboard"</span> <span class="attr">element</span>=<span class="tag">{&lt;</span><span class="jsx">Dashboard</span><span class="tag"> /&gt;}&gt;</span>
+  <span class="tag">&lt;Route</span> <span class="attr">path</span>=<span class="str">"stats"</span> <span class="attr">element</span>=<span class="tag">{&lt;</span><span class="jsx">Stats</span><span class="tag"> /&gt;}</span> <span class="tag">/&gt;</span>
+<span class="tag">&lt;/Route&gt;</span></pre>
+    </div>
+
+  </div>
+
+
+  <!-- ═══════════════ MODULE 10 ═══════════════ -->
+  <div class="module" id="m10">
+    <div class="module-header">
+      <span class="module-num">MODULE 10</span>
+      <h2>APIs & Data Fetching</h2>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🌍</span> What is an API?</div>
+      <p>An API (Application Programming Interface) is a way for your React app to <strong>get data from a server</strong>. You send a request to a URL and get back JSON data.</p>
+      <div class="analogy"><span class="emoji">🍕</span><span>An API is like ordering pizza. You (the app) call the restaurant (server) with an order (request). They send you back the pizza (JSON data). You didn't need to know how to make pizza — just how to order it.</span></div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">📥</span> Fetching Data with GET</div>
+<pre><span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">const</span> [users, setUsers] = <span class="fn">useState</span>([]);
+  <span class="kw">const</span> [loading, setLoading] = <span class="fn">useState</span>(<span class="kw">true</span>);
+
+  <span class="fn">useEffect</span>(() <span class="kw">=&gt;</span> {
+    <span class="fn">fetch</span>(<span class="str">'https://jsonplaceholder.typicode.com/users'</span>)
+      .<span class="fn">then</span>(res <span class="kw">=&gt;</span> res.<span class="fn">json</span>())
+      .<span class="fn">then</span>(data <span class="kw">=&gt;</span> {
+        <span class="fn">setUsers</span>(data);
+        <span class="fn">setLoading</span>(<span class="kw">false</span>);
+      });
+  }, []);
+
+  <span class="kw">if</span> (loading) <span class="kw">return</span> <span class="tag">&lt;p&gt;</span><span class="jsx">Loading...</span><span class="tag">&lt;/p&gt;</span>;
+  <span class="kw">return</span> users.<span class="fn">map</span>(u <span class="kw">=&gt;</span> <span class="tag">&lt;p</span> <span class="attr">key</span>=<span class="tag">{</span>u.id<span class="tag">}&gt;{</span>u.name<span class="tag">}&lt;/p&gt;</span>);
+}</pre>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">📤</span> POST, PUT, DELETE Methods</div>
+<pre><span class="cmt">// POST — create new data</span>
+<span class="fn">fetch</span>(<span class="str">'/api/users'</span>, {
+  method: <span class="str">'POST'</span>,
+  headers: { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> },
+  body: <span class="fn">JSON</span>.<span class="fn">stringify</span>({ name: <span class="str">"Aryan"</span> })
+});
+
+<span class="cmt">// PUT — update existing data</span>
+<span class="fn">fetch</span>(<span class="str">`/api/users/</span><span class="tag">${</span>id<span class="tag">}</span><span class="str">`</span>, {
+  method: <span class="str">'PUT'</span>,
+  headers: { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> },
+  body: <span class="fn">JSON</span>.<span class="fn">stringify</span>(updatedData)
+});
+
+<span class="cmt">// DELETE — remove data</span>
+<span class="fn">fetch</span>(<span class="str">`/api/users/</span><span class="tag">${</span>id<span class="tag">}</span><span class="str">`</span>, { method: <span class="str">'DELETE'</span> });</pre>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🗄️</span> JSON Server — Mock API</div>
+      <p>JSON Server creates a fake REST API from a simple JSON file — great for practice without a real backend:</p>
+<pre><span class="fn">npm</span> install -g json-server
+
+<span class="cmt">// Create db.json</span>
+{ <span class="str">"users"</span>: [{ <span class="str">"id"</span>: <span class="num">1</span>, <span class="str">"name"</span>: <span class="str">"Aryan"</span> }] }
+
+<span class="cmt">// Start the server</span>
+json-server --watch db.json --port <span class="num">3001</span>
+<span class="cmt">// Now you have: GET/POST/PUT/DELETE at localhost:3001/users</span></pre>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">✅</span> Form Validation</div>
+<pre><span class="kw">function</span> <span class="fn">handleSubmit</span>() {
+  <span class="kw">if</span> (!name) {
+    <span class="fn">setError</span>(<span class="str">"Name is required"</span>);
+    <span class="kw">return</span>;
+  }
+  <span class="kw">if</span> (name.length &lt; <span class="num">3</span>) {
+    <span class="fn">setError</span>(<span class="str">"Name must be at least 3 characters"</span>);
+    <span class="kw">return</span>;
+  }
+  <span class="cmt">// proceed with form submission</span>
+}</pre>
+    </div>
+
+  </div>
+
+
+  <!-- ═══════════════ MODULE 11 ═══════════════ -->
+  <div class="module" id="m11">
+    <div class="module-header">
+      <span class="module-num">MODULE 11</span>
+      <h2>React 19 New Features</h2>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🆕</span> What's New in React 19</div>
+      <table>
+        <tr><th>Feature</th><th>What it does</th></tr>
+        <tr><td><ic>useActionState</ic></td><td>Manages form submission state + errors cleanly</td></tr>
+        <tr><td><ic>useFormStatus</ic></td><td>Tells you if a parent form is submitting (pending state)</td></tr>
+        <tr><td><ic>useTransition</ic></td><td>Marks slow state updates as "non-urgent" for smoother UI</td></tr>
+        <tr><td><ic>use()</ic> API</td><td>Read promises and context directly inside components</td></tr>
+        <tr><td><ic>useId</ic></td><td>Generate stable unique IDs for accessibility attributes</td></tr>
+        <tr><td>ForwardRef simplified</td><td>No more wrapping — pass refs directly in React 19</td></tr>
+      </table>
+      <div class="tip"><strong>For beginners:</strong> Master <ic>useState</ic>, <ic>useEffect</ic>, and <ic>useRef</ic> first. React 19 hooks are for more advanced scenarios you'll encounter naturally as you build real apps.</div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title"><span class="icon">🏆</span> Your Learning Roadmap</div>
+      <ul class="steps">
+        <li><span class="step-num">1</span>Get comfortable with JSX, components, and props — these are everything</li>
+        <li><span class="step-num">2</span>Master useState — most of your work involves state</li>
+        <li><span class="step-num">3</span>Learn useEffect for API calls and side effects</li>
+        <li><span class="step-num">4</span>Add React Router to build multi-page apps</li>
+        <li><span class="step-num">5</span>Practice with a real project — to-do list, weather app, user CRUD</li>
+        <li><span class="step-num">6</span>Then explore Context, useReducer, and custom hooks</li>
+        <li><span class="step-num">7</span>Finally dive into React 19 new features as needed</li>
+      </ul>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  ⚛️ React JS Complete Beginner Notes &nbsp;·&nbsp; Based on 13+ hour course &nbsp;·&nbsp; Happy coding!
+</footer>
+
+</body>
+</html>
